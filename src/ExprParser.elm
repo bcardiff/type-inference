@@ -37,7 +37,7 @@ natParser =
         , succeed Pred
             |. keyword "pred"
             |= betweenParens (lazy (\_ -> lambdaParser))
-        , Parser.map intToNatExpr Parser.int
+        , Parser.backtrackable <| Parser.map intToNatExpr Parser.int
         ]
 
 
