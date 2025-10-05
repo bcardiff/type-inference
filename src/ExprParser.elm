@@ -30,7 +30,7 @@ natParser : Parser Expr
 natParser =
     oneOf
         [ succeed ConstZero
-            |. symbol "zero"
+            |. keyword "zero"
         , succeed Succ
             |. keyword "succ"
             |= betweenParens (lazy (\_ -> lambdaParser))
